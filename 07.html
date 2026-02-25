@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Objectives of White Box Testing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        /* Neon Effects */
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        .neon-icon-box {
+            background: rgba(5, 10, 20, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(13, 22, 41, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            border-left: 4px solid #334155;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .glass-card.cyan { border-left-color: #00f3ff; }
+        .glass-card.blue { border-left-color: #3b82f6; }
+        .glass-card.green { border-left-color: #10b981; }
+        .glass-card.purple { border-left-color: #a855f7; }
+        .glass-card.orange { border-left-color: #f97316; }
+        .glass-card.red { border-left-color: #ef4444; }
+
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Circuit Lines */
+        .circuit-line {
+            position: absolute;
+            background: #1e293b;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Layer -->
+<div class="bg-grid"></div>
+<!-- Decorative Circuit Lines -->
+<div class="circuit-line top-20 right-0 w-64 h-[1px]"></div>
+<div class="circuit-line top-20 right-64 w-[1px] h-32"></div>
+<div class="circuit-line bottom-10 left-0 w-96 h-[1px]"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-10 pb-4 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<i class="fas fa-crosshairs text-cyan-500 text-xl"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Strategic Goals</p>
+</div>
+<h1 class="text-5xl font-bold text-white tracking-tight">
+                Objectives of <span class="neon-text-cyan">White Box</span> Testing
+            </h1>
+</div>
+<div class="w-16 h-16 border border-cyan-500/30 rounded-full flex items-center justify-center bg-cyan-900/10">
+<i class="fas fa-bullseye text-2xl text-cyan-500/70"></i>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex-1 px-16 flex flex-col gap-6">
+<!-- Intro Text -->
+<div class="font-mono text-gray-400 text-sm uppercase tracking-wider mb-2">
+            Key Security Objectives &amp; Coverage Areas
+        </div>
+<!-- Grid for Objectives -->
+<div class="grid grid-cols-2 gap-5 mb-4">
+<!-- 1. Logic Flaws -->
+<div class="glass-card cyan p-4 rounded-r-lg flex items-center gap-5">
+<div class="w-12 h-12 bg-cyan-500/10 rounded-lg flex items-center justify-center border border-cyan-500/30 shrink-0">
+<i class="fas fa-magnifying-glass-chart text-2xl text-cyan-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Identify Logic Flaws</h3>
+<p class="text-gray-400 text-sm">Uncover errors in internal logic flow and decision paths.</p>
+</div>
+</div>
+<!-- 2. Insecure Coding -->
+<div class="glass-card orange p-4 rounded-r-lg flex items-center gap-5">
+<div class="w-12 h-12 bg-orange-500/10 rounded-lg flex items-center justify-center border border-orange-500/30 shrink-0">
+<i class="fas fa-triangle-exclamation text-2xl text-orange-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Detect Insecure Coding</h3>
+<p class="text-gray-400 text-sm">Find hardcoded credentials and unsafe functions.</p>
+</div>
+</div>
+<!-- 3. Authentication -->
+<div class="glass-card blue p-4 rounded-r-lg flex items-center gap-5">
+<div class="w-12 h-12 bg-blue-500/10 rounded-lg flex items-center justify-center border border-blue-500/30 shrink-0">
+<i class="fas fa-key text-2xl text-blue-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Validate Authentication</h3>
+<p class="text-gray-400 text-sm">Ensure robust identity verification checks.</p>
+</div>
+</div>
+<!-- 4. Authorization -->
+<div class="glass-card purple p-4 rounded-r-lg flex items-center gap-5">
+<div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center border border-purple-500/30 shrink-0">
+<i class="fas fa-user-lock text-2xl text-purple-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Verify Authorization</h3>
+<p class="text-gray-400 text-sm">Confirm access controls and role boundaries.</p>
+</div>
+</div>
+<!-- 5. Input Validation -->
+<div class="glass-card green p-4 rounded-r-lg flex items-center gap-5">
+<div class="w-12 h-12 bg-green-500/10 rounded-lg flex items-center justify-center border border-green-500/30 shrink-0">
+<i class="fas fa-check-double text-2xl text-green-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Input Validation</h3>
+<p class="text-gray-400 text-sm">Prevent injection attacks via proper data sanitization.</p>
+</div>
+</div>
+<!-- 6. Attack Vectors -->
+<div class="glass-card red p-4 rounded-r-lg flex items-center gap-5">
+<div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30 shrink-0">
+<i class="fas fa-bug-slash text-2xl text-red-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Reduce Attack Surface</h3>
+<p class="text-gray-400 text-sm">Eliminate hidden vectors and dead code risks.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Key Takeaway Box -->
+<div class="mt-auto mb-8 flex items-center gap-4 bg-cyan-900/20 border border-cyan-500/30 p-5 rounded-lg">
+<div class="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0">
+<i class="fas fa-shield-halved text-cyan-400"></i>
+</div>
+<p class="text-gray-200 text-lg">
+<span class="font-bold text-cyan-400">Core Benefit:</span> White box testing strengthens the <span class="text-white border-b border-cyan-500">internal defense</span> of software by revealing what black box testing cannot see.
+            </p>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 font-mono text-sm">
+        07 / 31
+    </div>
+</div>
+</body>
+</html>

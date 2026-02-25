@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Path Coverage</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Neon Text */
+        .neon-text-green {
+            color: #10b981;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Flow Chart Styles */
+        .flow-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0;
+            z-index: 10;
+        }
+
+        .flow-step {
+            background: rgba(13, 22, 41, 0.8);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            backdrop-filter: blur(8px);
+            padding: 20px;
+            border-radius: 12px;
+            width: 220px;
+            position: relative;
+            z-index: 20;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .flow-step:hover {
+            transform: translateY(-5px);
+            border-color: #10b981;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);
+        }
+
+        .step-icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 24px;
+            height: 24px;
+            background: #050a14;
+            border: 1px solid #10b981;
+            border-radius: 50%;
+            color: #10b981;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 25;
+        }
+
+        /* Connecting Lines */
+        .connector-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(16, 185, 129, 0.2);
+            z-index: 0;
+            transform: translateY(-50%);
+        }
+
+        .arrow-head {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(16, 185, 129, 0.5);
+            font-size: 1.2rem;
+            z-index: 5;
+        }
+
+        /* Pulse Animation for Path */
+        .pulse-path {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 2px;
+            background: #10b981;
+            z-index: 1;
+            width: 0%;
+            transform: translateY(-50%);
+            animation: flowPath 3s infinite ease-in-out;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        @keyframes flowPath {
+            0% { width: 0%; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { width: 100%; opacity: 0; }
+        }
+
+        /* Matrix Rain Background Effect (Simplified with CSS) */
+        .matrix-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+        .matrix-col {
+            position: absolute;
+            top: -100%;
+            font-family: 'Roboto Mono', monospace;
+            color: #10b981;
+            font-size: 14px;
+            line-height: 14px;
+            white-space: pre;
+            animation: matrixDrop 5s infinite linear;
+        }
+        @keyframes matrixDrop {
+            0% { top: -100%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Alert Box */
+        .alert-box {
+            background: rgba(234, 179, 8, 0.1);
+            border-left: 4px solid #eab308;
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 30px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<div class="matrix-bg">
+<!-- Simulated Matrix Columns -->
+<div class="matrix-col" style="left: 10%; animation-duration: 4s; animation-delay: 0s;">0 1 0 1 1 0</div>
+<div class="matrix-col" style="left: 30%; animation-duration: 6s; animation-delay: 1s;">1 0 1 0 0 1</div>
+<div class="matrix-col" style="left: 50%; animation-duration: 5s; animation-delay: 2s;">0 1 1 1 0 0</div>
+<div class="matrix-col" style="left: 70%; animation-duration: 7s; animation-delay: 0.5s;">1 1 0 1 0 1</div>
+<div class="matrix-col" style="left: 90%; animation-duration: 4.5s; animation-delay: 1.5s;">0 0 1 0 1 1</div>
+</div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-project-diagram text-green-500"></i>
+<p class="font-mono text-xs text-green-500 tracking-widest uppercase">Execution Analysis</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                Path <span class="neon-text-green">Coverage</span>
+</h1>
+</div>
+<div class="font-mono text-xs text-gray-500">
+<i class="fas fa-network-wired mr-2"></i>FLOW_DIAGRAM_V2
+        </div>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex flex-col flex-1 px-12 pb-12">
+<!-- Definition Area -->
+<div class="mb-8 max-w-4xl">
+<p class="text-xl text-gray-200 leading-relaxed">
+                Ensures <span class="font-bold text-green-400">all possible execution paths</span> through the code are tested. This creates a comprehensive map of every logical journey data can take.
+            </p>
+</div>
+<!-- Flow Diagram Area -->
+<div class="relative flex-1 bg-gray-900/30 rounded-xl border border-gray-800 p-8 flex flex-col justify-center">
+<p class="absolute top-4 left-4 font-mono text-xs text-gray-500 uppercase tracking-wider">Example Execution Path: Authentication Flow</p>
+<div class="flow-container">
+<!-- Connecting Background Line -->
+<div class="connector-line"></div>
+<!-- Animated Pulse -->
+<div class="pulse-path"></div>
+<!-- Step 1 -->
+<div class="flow-step">
+<div class="step-number">01</div>
+<div class="step-icon-box">
+<i class="fas fa-user text-green-400 text-xl"></i>
+</div>
+<h3 class="text-white font-bold mb-1">Login</h3>
+<p class="text-xs text-gray-400">User inputs credentials</p>
+</div>
+<i class="fas fa-chevron-right arrow-head" style="left: 24%;"></i>
+<!-- Step 2 -->
+<div class="flow-step">
+<div class="step-number">02</div>
+<div class="step-icon-box">
+<i class="fas fa-id-badge text-green-400 text-xl"></i>
+</div>
+<h3 class="text-white font-bold mb-1">Role Check</h3>
+<p class="text-xs text-gray-400">Verify user permissions</p>
+</div>
+<i class="fas fa-chevron-right arrow-head" style="left: 50%;"></i>
+<!-- Step 3 -->
+<div class="flow-step">
+<div class="step-number">03</div>
+<div class="step-icon-box">
+<i class="fas fa-toggle-on text-green-400 text-xl"></i>
+</div>
+<h3 class="text-white font-bold mb-1">Status Check</h3>
+<p class="text-xs text-gray-400">Is account active?</p>
+</div>
+<i class="fas fa-chevron-right arrow-head" style="left: 76%;"></i>
+<!-- Step 4 -->
+<div class="flow-step" style="border-color: #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);">
+<div class="step-number bg-green-900 text-white border-green-400">04</div>
+<div class="step-icon-box bg-green-500/20 border-green-400">
+<i class="fas fa-check-circle text-green-400 text-xl"></i>
+</div>
+<h3 class="text-white font-bold mb-1">Access Grant</h3>
+<p class="text-xs text-gray-400">System unlocks resources</p>
+</div>
+</div>
+<!-- Context Info -->
+<div class="flex justify-between items-start mt-6 px-4">
+<div class="flex items-center gap-3 text-sm text-gray-400 font-mono">
+<i class="fas fa-info-circle text-green-500"></i>
+<p>Each condition (Role=Admin, Status=Active) creates a branching path.</p>
+</div>
+<div class="bg-gray-800/50 px-4 py-2 rounded border border-gray-700">
+<p class="text-xs font-mono text-gray-500">Total Path Combinations</p>
+<p class="text-xl font-bold text-white">2^N <span class="text-xs font-normal text-gray-400 ml-2">Exponential Growth</span></p>
+</div>
+</div>
+</div>
+<!-- Warning / Note -->
+<div class="alert-box flex gap-4 items-start">
+<i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+<div>
+<h4 class="text-yellow-500 font-bold text-sm uppercase mb-1">Complexity Warning</h4>
+<p class="text-gray-300 text-sm">
+                    Path coverage is extremely powerful but can become <span class="text-white font-bold">computationally expensive</span> in large systems due to the sheer number of possible path combinations.
+                </p>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-green-500">&gt;&gt;</span> EXECUTION_TRACE_COMPLETE
+            </div>
+<div>
+                14 / 31
+            </div>
+</div>
+</div>
+</div>
+</body>
+</html>

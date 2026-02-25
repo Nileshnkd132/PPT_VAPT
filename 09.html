@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Core Concepts in White Box Testing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Quadrant Styles */
+        .quadrant-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 24px;
+            padding: 20px 60px 40px 60px;
+            height: 100%;
+        }
+
+        .quadrant-card {
+            background: rgba(13, 22, 41, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .quadrant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(255,255,255,0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Card Variants */
+        .card-cyan { border-left: 4px solid #00f3ff; box-shadow: 0 4px 20px rgba(0, 243, 255, 0.05); }
+        .card-cyan .icon-bg { background: rgba(0, 243, 255, 0.1); color: #00f3ff; }
+        .card-cyan .num { color: rgba(0, 243, 255, 0.2); }
+        .card-cyan h3 { color: #00f3ff; }
+
+        .card-green { border-left: 4px solid #10b981; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.05); }
+        .card-green .icon-bg { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .card-green .num { color: rgba(16, 185, 129, 0.2); }
+        .card-green h3 { color: #10b981; }
+
+        .card-blue { border-left: 4px solid #3b82f6; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.05); }
+        .card-blue .icon-bg { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .card-blue .num { color: rgba(59, 130, 246, 0.2); }
+        .card-blue h3 { color: #3b82f6; }
+
+        .card-purple { border-left: 4px solid #a855f7; box-shadow: 0 4px 20px rgba(168, 85, 247, 0.05); }
+        .card-purple .icon-bg { background: rgba(168, 85, 247, 0.1); color: #a855f7; }
+        .card-purple .num { color: rgba(168, 85, 247, 0.2); }
+        .card-purple h3 { color: #a855f7; }
+
+        .icon-bg {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 16px;
+            border: 1px solid currentColor;
+        }
+
+        .num {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 60px;
+            font-weight: 800;
+            opacity: 0.5;
+            font-family: 'Roboto Mono', monospace;
+            line-height: 1;
+        }
+
+        /* Central Decoration */
+        .center-hub {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: #050a14;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+        
+        .center-icon {
+            font-size: 32px;
+            color: #fff;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+            50% { text-shadow: 0 0 20px rgba(0,243,255,0.8); }
+            100% { text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        }
+
+        /* Circuit Lines connecting to center */
+        .connector-h {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        .connector-v {
+            position: absolute;
+            left: 50%;
+            top: 15%;
+            bottom: 15%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-8 mb-0 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<i class="fas fa-layer-group text-cyan-500 text-sm"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Structural Analysis</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                Core Concepts in <span class="text-cyan-400">White Box Testing</span>
+</h1>
+</div>
+<div class="font-mono text-xs text-gray-500 border border-gray-800 px-3 py-1 rounded">
+            MODULE_04_CONCEPTS
+        </div>
+</div>
+<!-- Main Quadrant Content -->
+<div class="relative flex-1 p-8">
+<!-- Connecting Lines Background -->
+<div class="connector-h"></div>
+<div class="connector-v"></div>
+<!-- Center Hub -->
+<div class="center-hub">
+<i class="fas fa-bullseye center-icon"></i>
+</div>
+<!-- Grid -->
+<div class="quadrant-grid relative z-10">
+<!-- 1. Code Coverage -->
+<div class="quadrant-card card-cyan">
+<div class="num">01</div>
+<div class="icon-bg">
+<i class="fas fa-chart-pie"></i>
+</div>
+<h3 class="text-2xl font-bold mb-2 uppercase tracking-wide">Code Coverage</h3>
+<p class="text-gray-300 mb-2 font-medium">Measure test completeness</p>
+<p class="text-gray-400 text-sm leading-relaxed">
+                    Quantifies the percentage of code executed during testing. Essential for identifying untested paths and dead code.
+                </p>
+<div class="mt-auto pt-4 flex gap-2">
+<span class="text-[10px] border border-cyan-500/30 text-cyan-400 px-2 py-1 rounded bg-cyan-900/10 font-mono">STMT</span>
+<span class="text-[10px] border border-cyan-500/30 text-cyan-400 px-2 py-1 rounded bg-cyan-900/10 font-mono">BRANCH</span>
+</div>
+</div>
+<!-- 2. Control Flow Testing -->
+<div class="quadrant-card card-blue">
+<div class="num">02</div>
+<div class="icon-bg">
+<i class="fas fa-random"></i>
+</div>
+<h3 class="text-2xl font-bold mb-2 uppercase tracking-wide">Control Flow</h3>
+<p class="text-gray-300 mb-2 font-medium">Examine all execution paths</p>
+<p class="text-gray-400 text-sm leading-relaxed">
+                    Analyzes the sequence of execution instructions. Focuses on loops, switch cases, and conditional jumps to prevent logic bypass.
+                </p>
+<div class="mt-auto pt-4">
+<span class="text-[10px] border border-blue-500/30 text-blue-400 px-2 py-1 rounded bg-blue-900/10 font-mono">LOOPS</span>
+</div>
+</div>
+<!-- 3. Logic Testing -->
+<div class="quadrant-card card-green">
+<div class="num">03</div>
+<div class="icon-bg">
+<i class="fas fa-brain"></i>
+</div>
+<h3 class="text-2xl font-bold mb-2 uppercase tracking-wide">Logic Testing</h3>
+<p class="text-gray-300 mb-2 font-medium">Catch decision-making flaws</p>
+<p class="text-gray-400 text-sm leading-relaxed">
+                    Verifies the boolean logic of the application. Critical for catching business logic errors that automated tools often miss.
+                </p>
+<div class="mt-auto pt-4">
+<span class="text-[10px] border border-green-500/30 text-green-400 px-2 py-1 rounded bg-green-900/10 font-mono">BOOLEAN</span>
+</div>
+</div>
+<!-- 4. Cyclomatic Complexity -->
+<div class="quadrant-card card-purple">
+<div class="num">04</div>
+<div class="icon-bg">
+<i class="fas fa-code-branch"></i>
+</div>
+<h3 class="text-2xl font-bold mb-2 uppercase tracking-wide">Cyclomatic Complexity</h3>
+<p class="text-gray-300 mb-2 font-medium">Quantify code complexity</p>
+<p class="text-gray-400 text-sm leading-relaxed">
+                    A software metric used to indicate the complexity of a program. Higher complexity = Higher risk of bugs and vulnerabilities.
+                </p>
+<div class="mt-auto pt-4">
+<span class="text-[10px] border border-purple-500/30 text-purple-400 px-2 py-1 rounded bg-purple-900/10 font-mono">M = E - N + 2P</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+
+</div>
+</div>
+</body>
+</html>

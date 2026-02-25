@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Branch Coverage</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Terminal Window Styling */
+        .terminal-window {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .terminal-dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .terminal-body {
+            padding: 24px;
+            background-color: #0f172a;
+            color: #d1d5db;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            position: relative;
+            flex: 1;
+        }
+
+        /* Line Numbers */
+        .line-num {
+            color: #475569;
+            margin-right: 24px;
+            display: inline-block;
+            width: 24px;
+            text-align: right;
+            user-select: none;
+        }
+
+        /* Syntax Highlighting */
+        .token-keyword { color: #c678dd; } /* Purple */
+        .token-string { color: #98c379; } /* Green */
+        .token-op { color: #56b6c2; } /* Cyan */
+        .token-func { color: #61afef; } /* Blue */
+        .token-num { color: #d19a66; } /* Orange */
+        .token-var { color: #e5c07b; } /* Yellow */
+
+        /* Execution Indicators */
+        .exec-indicator {
+            position: absolute;
+            right: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .exec-true { color: #10b981; }
+        .exec-false { color: #ef4444; }
+        .exec-pending { color: #64748b; opacity: 0.5; }
+
+        /* Test Case Cards */
+        .test-case-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left-width: 4px;
+            padding: 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .test-case-card:hover {
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateX(4px);
+        }
+        .case-path-true { border-left-color: #10b981; }
+        .case-path-false { border-left-color: #ef4444; }
+        
+        /* Scan Line Animation */
+        .scan-line {
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: rgba(86, 182, 194, 0.5); /* Cyan tint */
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(86, 182, 194, 0.8);
+        }
+        @keyframes scan { 
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .code-annotation {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .branch-line {
+            position: absolute;
+            left: 20px;
+            top: 50px;
+            bottom: 50px;
+            width: 2px;
+            background: #334155;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-code-branch text-cyan-400"></i>
+<p class="font-mono text-xs text-cyan-400 tracking-widest uppercase">Decision Logic Analysis</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                    Branch <span class="text-cyan-400" style="text-shadow: 0 0 15px rgba(86, 182, 194, 0.4);">Coverage</span>
+</h1>
+</div>
+<div class="font-mono text-xs text-gray-500">
+<i class="fas fa-terminal mr-2"></i>LOAN_APPROVAL_LOGIC
+            </div>
+</div>
+<!-- Main Content -->
+<div class="flex flex-1 px-12 pb-12 gap-12 relative z-10">
+<!-- Left Column: Code Block (Terminal) -->
+<div class="w-7/12 flex flex-col">
+<div class="terminal-window">
+<div class="scan-line"></div>
+<div class="terminal-header">
+<div class="terminal-dots">
+<div class="dot dot-red"></div>
+<div class="dot dot-yellow"></div>
+<div class="dot dot-green"></div>
+</div>
+<div class="ml-4 text-xs text-gray-400 font-mono">finance_engine.py</div>
+<div class="ml-auto text-xs text-gray-500 font-mono"><i class="fas fa-shield-alt text-xs mr-1"></i>Protected</div>
+</div>
+<div class="terminal-body">
+<!-- Code Lines -->
+<div class="relative z-10">
+<div class="mb-2 flex items-center">
+<span class="line-num">1</span>
+<span><span class="token-keyword">if</span> <span class="token-var">balance</span> <span class="token-op">&gt;</span> <span class="token-num">1000</span>:</span>
+<span class="exec-indicator text-gray-400" style="top: 4px;"><i class="fas fa-code-branch text-cyan-400 mr-1"></i> Decision Point</span>
+</div>
+<div class="mb-2 flex items-center">
+<span class="line-num">2</span>
+<span class="pl-8"><span class="token-func">approve_loan</span>()</span>
+<span class="exec-indicator exec-true" style="top: 46px;"><i class="fas fa-check-circle"></i> TRUE Path</span>
+</div>
+<div class="mb-2 flex items-center">
+<span class="line-num">3</span>
+<span><span class="token-keyword">else</span>:</span>
+<span class="exec-indicator text-gray-500" style="top: 88px;"></span>
+</div>
+<div class="mb-2 flex items-center">
+<span class="line-num">4</span>
+<span class="pl-8"><span class="token-func">reject_loan</span>()</span>
+<span class="exec-indicator exec-false" style="top: 130px;"><i class="fas fa-times-circle"></i> FALSE Path</span>
+</div>
+</div>
+<!-- Visual Branching Graphic Overlay -->
+<div class="absolute right-36 top-16 bottom-16 w-8 border-r-2 border-dashed border-gray-700 opacity-30"></div>
+<!-- Inline Annotation -->
+<div class="absolute bottom-6 left-6 right-6 border-t border-gray-700 pt-4">
+<div class="flex items-center text-sm text-gray-400 font-mono">
+<i class="fas fa-exclamation-circle text-cyan-400 mr-2"></i>
+<span>Requirement: Both outcomes must be exercised.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Explanations & Test Cases -->
+<div class="w-5/12 flex flex-col gap-6 justify-center">
+<!-- Definition -->
+<div class="bg-gray-900/50 p-4 rounded-lg border border-gray-700 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-cyan-500/10 rounded-bl-full"></div>
+<p class="text-lg text-white mb-2 font-bold flex items-center gap-2">
+<i class="fas fa-random text-cyan-400 text-sm"></i> Concept Definition
+                </p>
+<p class="text-gray-300 leading-relaxed text-sm">
+                        Ensures every <span class="text-cyan-400 font-bold">decision (True/False)</span> executes. This is stronger than statement coverage because it verifies both the success and failure logic.
+                    </p>
+</div>
+<!-- Test Cases Section -->
+<div class="space-y-3">
+<p class="text-xs uppercase tracking-widest text-gray-500 font-bold mb-1">Required Test Scenarios</p>
+<!-- Case 1 (True Branch) -->
+<div class="test-case-card case-path-true">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-green-400 font-bold font-mono text-sm">Test Case A (TRUE)</h4>
+<span class="text-[10px] bg-green-500/20 text-green-300 px-2 py-0.5 rounded uppercase">Loan Approved</span>
+</div>
+<p class="font-mono text-white text-sm bg-black/40 p-2 rounded mb-1 border border-white/10">balance = 1500</p>
+<div class="code-annotation">
+<i class="fas fa-arrow-right text-xs"></i> 1500 &gt; 1000 triggers Line 2
+                    </div>
+</div>
+<!-- Case 2 (False Branch) -->
+<div class="test-case-card case-path-false">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-red-400 font-bold font-mono text-sm">Test Case B (FALSE)</h4>
+<span class="text-[10px] bg-red-500/20 text-red-300 px-2 py-0.5 rounded uppercase">Loan Rejected</span>
+</div>
+<p class="font-mono text-white text-sm bg-black/40 p-2 rounded mb-1 border border-white/10">balance = 500</p>
+<div class="code-annotation">
+<i class="fas fa-arrow-right text-xs"></i> 500 ≯ 1000 triggers Line 4
+                    </div>
+</div>
+</div>
+<!-- Insight Box -->
+<div class="mt-auto bg-blue-900/20 border border-blue-500/30 p-3 rounded flex items-center gap-3">
+<div class="bg-blue-500/20 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">
+<i class="fas fa-layer-group text-blue-400 text-xs"></i>
+</div>
+<div>
+<p class="text-blue-300 font-bold text-xs uppercase">Hierarchy</p>
+<p class="text-gray-400 text-xs">
+                        Branch Coverage &gt; Statement Coverage
+                    </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-cyan-500">&gt;&gt;</span> LOGIC_VERIFICATION_PHASE
+            </div>
+<div>
+                13 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>What is Code Coverage?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Neon Effects */
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+        
+        /* Containers */
+        .content-box {
+            background: rgba(13, 22, 41, 0.7);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .formula-box {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid #3b82f6;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        /* Warning Boxes */
+        .warning-box {
+            border: 1px solid;
+            background: rgba(5, 10, 20, 0.8);
+            transition: transform 0.2s;
+        }
+        .warning-box:hover {
+            transform: translateX(5px);
+        }
+
+        .warn-yellow {
+            border-color: rgba(234, 179, 8, 0.4);
+            box-shadow: 0 0 15px rgba(234, 179, 8, 0.05);
+        }
+        .warn-red {
+            border-color: rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.05);
+        }
+
+        /* Chart Overlay */
+        .chart-center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-4 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-chart-line text-cyan-500"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Metrics &amp; Analysis</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                What is <span class="neon-text-cyan">Code Coverage</span>?
+            </h1>
+</div>
+<div class="font-mono text-xs text-gray-500">
+<i class="fas fa-calculator mr-2"></i>METRIC_ID_CC_01
+        </div>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex flex-1 px-12 pb-12 gap-12">
+<!-- Left Column: Definition & Theory (60%) -->
+<div class="w-3/5 flex flex-col justify-center space-y-8">
+<!-- Definition Box -->
+<div class="content-box p-8 rounded-xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-cyan-500 shadow-[0_0_10px_#00f3ff]"></div>
+<p class="text-2xl text-white font-light leading-relaxed mb-4">
+                    Code Coverage measures <span class="font-bold text-cyan-400">how much of the source code</span> is executed when the test suite runs.
+                </p>
+<div class="flex items-center gap-3 text-gray-300 border-t border-gray-700 pt-4">
+<i class="fas fa-crosshairs text-cyan-400"></i>
+<p class="font-mono text-sm">GOAL: Ensure no part of the application remains untested.</p>
+</div>
+</div>
+<!-- Formula Display -->
+<div class="formula-box p-6 rounded-r-lg w-full">
+<p class="text-gray-400 text-xs uppercase mb-2 tracking-widest">Calculation Formula</p>
+<div class="flex items-center gap-4 text-xl md:text-2xl">
+<p class="text-blue-400 font-bold">Coverage %</p>
+<p class="text-gray-500">=</p>
+<div class="flex flex-col items-center">
+<p class="border-b border-gray-500 px-2 text-white">Lines Executed by Tests</p>
+<p class="text-white">Total Lines of Code</p>
+</div>
+<p class="text-gray-500">×</p>
+<p class="text-green-400">100</p>
+</div>
+</div>
+<!-- Bottom Statement -->
+<div class="flex items-start gap-4 opacity-80">
+<i class="fas fa-info-circle text-blue-400 mt-1"></i>
+<p class="text-gray-400 text-sm leading-relaxed">
+                    While high coverage indicates thorough testing, it measures <em>quantity</em> of code executed, not necessarily the <em>quality</em> of the logic verification.
+                </p>
+</div>
+</div>
+<!-- Right Column: Visuals & Warnings (40%) -->
+<div class="w-2/5 flex flex-col gap-6">
+<!-- Visual Metric (Chart) -->
+<div class="content-box p-6 rounded-xl flex flex-col items-center justify-center relative h-64">
+<p class="absolute top-4 left-4 font-mono text-xs text-gray-400">VISUAL_METRIC</p>
+<div class="relative w-48 h-48">
+<canvas id="coverageChart"></canvas>
+<div class="chart-center-text">
+<p class="text-3xl font-bold text-white">85%</p>
+<p class="text-xs text-cyan-500 font-mono">COVERAGE</p>
+</div>
+</div>
+</div>
+<!-- Warning 1 -->
+<div class="warning-box warn-yellow p-4 rounded-lg flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-yellow-500/10 flex items-center justify-center shrink-0 border border-yellow-500/20">
+<i class="fas fa-exclamation text-yellow-500"></i>
+</div>
+<div>
+<p class="font-bold text-yellow-500 text-sm uppercase mb-1">Reality Check</p>
+<p class="text-white text-lg font-mono">100% Coverage ≠ 100% Security</p>
+</div>
+</div>
+<!-- Warning 2 -->
+<div class="warning-box warn-red p-4 rounded-lg flex items-center gap-4">
+<div class="w-10 h-10 rounded bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20">
+<i class="fas fa-radiation text-red-500"></i>
+</div>
+<div>
+<p class="font-bold text-red-500 text-sm uppercase mb-1">Critical Risk</p>
+<p class="text-white text-lg font-mono">Low Coverage = High Risk</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-cyan-600">&gt;&gt;</span> METRIC_ANALYSIS_TOOL
+        </div>
+<div>
+            10 / 31
+        </div>
+</div>
+</div>
+<script>
+        const ctx = document.getElementById('coverageChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Executed', 'Unexecuted'],
+                datasets: [{
+                    data: [85, 15],
+                    backgroundColor: [
+                        'rgba(0, 243, 255, 0.8)', // Cyan for executed
+                        'rgba(255, 255, 255, 0.05)'  // Faint white for unexecuted
+                    ],
+                    borderColor: [
+                        'rgba(0, 243, 255, 1)',
+                        'rgba(255, 255, 255, 0.1)'
+                    ],
+                    borderWidth: 1,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        enabled: false
+                    }
+                },
+                animation: {
+                    animateScale: true,
+                    animateRotate: true
+                }
+            }
+        });
+    </script>
+</body>
+</html>

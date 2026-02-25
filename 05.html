@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>White Box vs Black Box vs Grey Box</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Comparison Column Styles */
+        .comp-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid;
+            background: rgba(10, 20, 35, 0.6);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* White Box Styling (Cyan/Bright) */
+        .col-white {
+            border-color: rgba(0, 243, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.05);
+        }
+        .col-white .header-bg { background-color: rgba(0, 243, 255, 0.1); border-bottom: 1px solid rgba(0, 243, 255, 0.4); }
+        .col-white .icon-box { color: #00f3ff; text-shadow: 0 0 10px rgba(0, 243, 255, 0.6); }
+        .col-white .accent-text { color: #00f3ff; }
+        
+        /* Black Box Styling (Dark/Red/Orange for Attacker) */
+        .col-black {
+            border-color: rgba(239, 68, 68, 0.4);
+            background: rgba(5, 5, 10, 0.8);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.05);
+        }
+        .col-black .header-bg { background-color: rgba(239, 68, 68, 0.1); border-bottom: 1px solid rgba(239, 68, 68, 0.4); }
+        .col-black .icon-box { color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
+        .col-black .accent-text { color: #ef4444; }
+
+        /* Grey Box Styling (Purple/Blue Mixed) */
+        .col-grey {
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.05);
+        }
+        .col-grey .header-bg { background-color: rgba(168, 85, 247, 0.1); border-bottom: 1px solid rgba(168, 85, 247, 0.4); }
+        .col-grey .icon-box { color: #a855f7; text-shadow: 0 0 10px rgba(168, 85, 247, 0.6); }
+        .col-grey .accent-text { color: #a855f7; }
+
+        /* Decorative Scan Lines */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* Feature List Items */
+        .feature-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+        .feature-icon {
+            margin-top: 0.25rem;
+            margin-right: 0.75rem;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-8 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="w-2 h-2 bg-cyan-500 rounded-full animate-pulse"></span>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Methodology Comparison</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                    White Box <span class="text-gray-600 px-2">vs</span> Black Box <span class="text-gray-600 px-2">vs</span> Grey Box
+                </h1>
+</div>
+<div class="font-mono text-xs text-gray-500">
+<i class="fas fa-terminal mr-2"></i>COMPARATIVE_ANALYSIS_MATRIX
+            </div>
+</div>
+<!-- Main Content Grid -->
+<div class="flex-1 px-12 pb-12 grid grid-cols-3 gap-8 relative z-10">
+<!-- White Box Column -->
+<div class="comp-col col-white rounded-xl">
+<div class="scan-line"></div>
+<div class="header-bg p-6 text-center">
+<div class="icon-box text-5xl mb-4">
+<i class="fas fa-laptop-code"></i>
+</div>
+<h2 class="text-2xl font-bold text-white uppercase tracking-wider">White Box</h2>
+<p class="font-mono text-xs accent-text mt-2 opacity-80">[ FULL ACCESS ]</p>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="space-y-4">
+<div class="feature-item">
+<i class="fas fa-check feature-icon accent-text"></i>
+<p>Tester has <strong>full source code</strong> access &amp; architecture diagrams.</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-check feature-icon accent-text"></i>
+<p>Tests internal logic, data flow, and implementation details.</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-check feature-icon accent-text"></i>
+<p>Used for Secure Code Review and Unit Testing.</p>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-cyan-500/20">
+<p class="text-xs font-mono text-gray-400 uppercase mb-1">Primary Focus</p>
+<p class="text-lg font-bold text-white">PREVENTIVE</p>
+<p class="text-sm text-cyan-400">Code Inspection</p>
+</div>
+</div>
+</div>
+<!-- Black Box Column -->
+<div class="comp-col col-black rounded-xl">
+<div class="header-bg p-6 text-center">
+<div class="icon-box text-5xl mb-4">
+<i class="fas fa-user-secret"></i>
+</div>
+<h2 class="text-2xl font-bold text-white uppercase tracking-wider">Black Box</h2>
+<p class="font-mono text-xs accent-text mt-2 opacity-80">[ NO ACCESS ]</p>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="space-y-4">
+<div class="feature-item">
+<i class="fas fa-circle feature-icon accent-text text-[6px]"></i>
+<p>Tester acts like an <strong>external attacker</strong>.</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-circle feature-icon accent-text text-[6px]"></i>
+<p>No knowledge of internal code or infrastructure.</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-circle feature-icon accent-text text-[6px]"></i>
+<p>Focuses on input/output behavior and external interfaces.</p>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-red-500/20">
+<p class="text-xs font-mono text-gray-400 uppercase mb-1">Primary Focus</p>
+<p class="text-lg font-bold text-white">DETECTIVE</p>
+<p class="text-sm text-red-400">Exploitation</p>
+</div>
+</div>
+</div>
+<!-- Grey Box Column -->
+<div class="comp-col col-grey rounded-xl">
+<div class="header-bg p-6 text-center">
+<div class="icon-box text-5xl mb-4">
+<i class="fas fa-user-shield"></i>
+</div>
+<h2 class="text-2xl font-bold text-white uppercase tracking-wider">Grey Box</h2>
+<p class="font-mono text-xs accent-text mt-2 opacity-80">[ PARTIAL ACCESS ]</p>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="space-y-4">
+<div class="feature-item">
+<i class="fas fa-chevron-right feature-icon accent-text"></i>
+<p>Limited internal details provided (e.g., credentials, API docs).</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-chevron-right feature-icon accent-text"></i>
+<p>Simulates an attacker with some insider knowledge.</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-chevron-right feature-icon accent-text"></i>
+<p>Most common approach in real-world <strong>Pentesting</strong>.</p>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-purple-500/20">
+<p class="text-xs font-mono text-gray-400 uppercase mb-1">Primary Focus</p>
+<p class="text-lg font-bold text-white">HYBRID</p>
+<p class="text-sm text-purple-400">Assessment</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-cyan-600">&gt;&gt;</span> SYSTEM_STATUS: <span class="text-green-500">OPTIMAL</span>
+</div>
+<div>
+                05 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>

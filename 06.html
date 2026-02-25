@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>What is White Box Testing?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        /* Neon Effects */
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        .neon-icon-box {
+            background: rgba(5, 10, 20, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(13, 22, 41, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .aka-card {
+            border-left: 4px solid #334155;
+        }
+        .aka-card.cyan { border-left-color: #00f3ff; }
+        .aka-card.blue { border-left-color: #3b82f6; }
+        .aka-card.purple { border-left-color: #a855f7; }
+
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Circuit Lines */
+        .circuit-line {
+            position: absolute;
+            background: #1e293b;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Layer -->
+<div class="bg-grid"></div>
+<!-- Decorative Circuit Lines -->
+<div class="circuit-line top-20 right-0 w-64 h-[1px]"></div>
+<div class="circuit-line top-20 right-64 w-[1px] h-32"></div>
+<div class="circuit-line bottom-10 left-0 w-96 h-[1px]"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-12 pb-6 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<i class="fas fa-search-code text-cyan-500 text-xl"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Testing Methodology</p>
+</div>
+<h1 class="text-5xl font-bold text-white tracking-tight">
+                What is <span class="neon-text-cyan">White Box</span> Testing?
+            </h1>
+</div>
+<div class="w-16 h-16 border border-cyan-500/30 rounded-full flex items-center justify-center bg-cyan-500/5">
+<i class="fas fa-file-code text-2xl text-cyan-500/70"></i>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex-1 px-16 flex flex-col gap-8">
+<!-- Definition Box -->
+<div class="neon-icon-box p-8 rounded-lg border-l-4 border-l-cyan-500 shadow-lg shadow-cyan-500/5">
+<div class="flex gap-6">
+<div class="mt-1">
+<i class="fas fa-laptop-code text-3xl text-cyan-400"></i>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-white mb-2">Structural Analysis</h2>
+<p class="text-xl leading-relaxed text-gray-300">
+                        A structural testing technique where <span class="text-cyan-300 font-semibold">internal code structure</span>, logic flow, and implementation details are analyzed to detect vulnerabilities.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Also Known As Section -->
+<div>
+<p class="font-mono text-gray-400 text-sm mb-4 uppercase tracking-wider flex items-center gap-2">
+<i class="fas fa-tags"></i> Also Known As
+            </p>
+<div class="grid grid-cols-3 gap-6">
+<!-- Structural Testing -->
+<div class="glass-card aka-card cyan p-5 rounded-r-lg">
+<div class="flex items-center gap-4 mb-2">
+<i class="fas fa-project-diagram text-cyan-400 text-xl"></i>
+<h3 class="text-lg font-bold text-white">Structural Testing</h3>
+</div>
+<p class="text-sm text-gray-400">Focuses on the internal structure of the software.</p>
+</div>
+<!-- Clear Box Testing -->
+<div class="glass-card aka-card blue p-5 rounded-r-lg">
+<div class="flex items-center gap-4 mb-2">
+<i class="fas fa-box-open text-blue-400 text-xl"></i>
+<h3 class="text-lg font-bold text-white">Clear Box Testing</h3>
+</div>
+<p class="text-sm text-gray-400">Implies full visibility into the system.</p>
+</div>
+<!-- Glass Box Testing -->
+<div class="glass-card aka-card purple p-5 rounded-r-lg">
+<div class="flex items-center gap-4 mb-2">
+<i class="fas fa-cube text-purple-400 text-xl"></i>
+<h3 class="text-lg font-bold text-white">Glass Box Testing</h3>
+</div>
+<p class="text-sm text-gray-400">Transparent view of the inner workings.</p>
+</div>
+</div>
+</div>
+<!-- Cybersecurity Context Box -->
+<div class="mt-auto mb-10 flex items-center gap-5 bg-gradient-to-r from-green-900/20 to-transparent border border-green-500/30 p-5 rounded-lg">
+<div class="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center border border-green-500/30 shrink-0">
+<i class="fas fa-shield-alt text-green-400 text-xl"></i>
+</div>
+<div>
+<h4 class="text-green-400 font-bold mb-1 text-lg">Cybersecurity Context</h4>
+<p class="text-gray-300 text-base">
+                    In cybersecurity, this methodology is heavily utilized in <span class="font-bold text-white">Secure Code Review</span> to identify vulnerabilities that black box testing might miss.
+                </p>
+</div>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 font-mono text-sm">
+        06 / 31
+    </div>
+</div>
+</body>
+</html> 

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tools for White Box Security Testing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%233b82f6' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Card Styles */
+        .tool-card {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.5);
+            background-color: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Card Colors Variants */
+        .card-blue { border-top: 4px solid #3b82f6; }
+        .card-green { border-top: 4px solid #10b981; }
+        .card-cyan { border-top: 4px solid #06b6d4; }
+        .card-purple { border-top: 4px solid #8b5cf6; }
+        .card-yellow { border-top: 4px solid #eab308; }
+        .card-orange { border-top: 4px solid #f97316; }
+
+        .card-blue:hover { box-shadow: 0 0 20px rgba(59, 130, 246, 0.15); }
+        .card-green:hover { box-shadow: 0 0 20px rgba(16, 185, 129, 0.15); }
+        .card-cyan:hover { box-shadow: 0 0 20px rgba(6, 182, 212, 0.15); }
+        .card-purple:hover { box-shadow: 0 0 20px rgba(139, 92, 246, 0.15); }
+        .card-yellow:hover { box-shadow: 0 0 20px rgba(234, 179, 8, 0.15); }
+        .card-orange:hover { box-shadow: 0 0 20px rgba(249, 115, 22, 0.15); }
+
+        /* Icons */
+        .icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .icon-blue { background-color: rgba(59, 130, 246, 0.1); color: #60a5fa; }
+        .icon-green { background-color: rgba(16, 185, 129, 0.1); color: #34d399; }
+        .icon-cyan { background-color: rgba(6, 182, 212, 0.1); color: #22d3ee; }
+        .icon-purple { background-color: rgba(139, 92, 246, 0.1); color: #a78bfa; }
+        .icon-yellow { background-color: rgba(234, 179, 8, 0.1); color: #facc15; }
+        .icon-orange { background-color: rgba(249, 115, 22, 0.1); color: #fb923c; }
+
+        /* Tech Decorations */
+        .corner-bracket {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .tl { top: 4px; left: 4px; border-right: 0; border-bottom: 0; }
+        .tr { top: 4px; right: 4px; border-left: 0; border-bottom: 0; }
+        .bl { bottom: 4px; left: 4px; border-right: 0; border-top: 0; }
+        .br { bottom: 4px; right: 4px; border-left: 0; border-top: 0; }
+
+        .tool-card:hover .corner-bracket {
+            width: 12px;
+            height: 12px;
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Status Dot */
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            box-shadow: 0 0 5px currentColor;
+        }
+
+        /* Tag */
+        .tech-tag {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-family: 'Roboto Mono', monospace;
+            display: inline-block;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-toolbox text-blue-400"></i>
+<p class="font-mono text-xs text-blue-400 tracking-widest uppercase">Arsenal</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                Tools for <span class="text-blue-500" style="text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);">White Box</span> Security Testing
+</h1>
+</div>
+<div class="text-right">
+<p class="text-xs text-gray-500 font-mono mb-1">CATEGORY</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<p class="text-sm font-bold text-white">Static Analysis (SAST)</p>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="relative z-10 flex-1 px-12 pb-12">
+<div class="grid grid-cols-3 gap-6 h-full">
+<!-- Card 1: SonarQube -->
+<div class="tool-card card-blue rounded-lg p-6 flex flex-col">
+<div class="corner-bracket tl"></div><div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div><div class="corner-bracket br"></div>
+<div class="status-dot text-blue-500"></div>
+<div class="icon-wrapper icon-blue">
+<i class="fas fa-code-branch"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">SonarQube</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    Automatic code review tool to detect bugs, vulnerabilities, and code smells across 20+ programming languages.
+                </p>
+<div>
+<p class="tech-tag">Multi-Language</p>
+<p class="tech-tag ml-2">Open Source</p>
+</div>
+</div>
+<!-- Card 2: Checkmarx -->
+<div class="tool-card card-green rounded-lg p-6 flex flex-col">
+<div class="corner-bracket tl"></div><div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div><div class="corner-bracket br"></div>
+<div class="status-dot text-green-500"></div>
+<div class="icon-wrapper icon-green">
+<i class="fas fa-shield-halved"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Checkmarx</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    Enterprise-grade SAST solution known for deep code scanning and seamless integration into DevOps pipelines.
+                </p>
+<div>
+<p class="tech-tag">Enterprise</p>
+<p class="tech-tag ml-2">DevSecOps</p>
+</div>
+</div>
+<!-- Card 3: Fortify -->
+<div class="tool-card card-cyan rounded-lg p-6 flex flex-col">
+<div class="corner-bracket tl"></div><div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div><div class="corner-bracket br"></div>
+<div class="status-dot text-cyan-500"></div>
+<div class="icon-wrapper icon-cyan">
+<i class="fas fa-dungeon"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Fortify</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    Micro Focus (OpenText) solution providing comprehensive static code analysis for critical enterprise applications.
+                </p>
+<div>
+<p class="tech-tag">Enterprise</p>
+<p class="tech-tag ml-2">Compliance</p>
+</div>
+</div>
+<!-- Card 4: Veracode -->
+<div class="tool-card card-purple rounded-lg p-6 flex flex-col">
+<div class="corner-bracket tl"></div><div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div><div class="corner-bracket br"></div>
+<div class="status-dot text-purple-500"></div>
+<div class="icon-wrapper icon-purple">
+<i class="fas fa-cloud-upload-alt"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Veracode</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    Cloud-native application security platform that scans binaries and source code without requiring on-premise hardware.
+                </p>
+<div>
+<p class="tech-tag">Cloud-Based</p>
+<p class="tech-tag ml-2">Binary Scan</p>
+</div>
+</div>
+<!-- Card 5: Bandit -->
+<div class="tool-card card-yellow rounded-lg p-6 flex flex-col">
+<div class="corner-bracket tl"></div><div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div><div class="corner-bracket br"></div>
+<div class="status-dot text-yellow-500"></div>
+<div class="icon-wrapper icon-yellow">
+<i class="fab fa-python"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">Bandit</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    A lightweight tool designed specifically to find common security issues in Python code.
+                </p>
+<div>
+<p class="tech-tag">Python</p>
+<p class="tech-tag ml-2">Linter</p>
+</div>
+</div>
+<!-- Card 6: PMD -->
+<div class="tool-card card-orange rounded-lg p-6 flex flex-col">
+<div class="corner-bracket tl"></div><div class="corner-bracket tr"></div>
+<div class="corner-bracket bl"></div><div class="corner-bracket br"></div>
+<div class="status-dot text-orange-500"></div>
+<div class="icon-wrapper icon-orange">
+<i class="fab fa-java"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">PMD</h3>
+<p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                    Source code analyzer for Java (and others) that finds common programming flaws like unused variables and empty blocks.
+                </p>
+<div>
+<p class="tech-tag">Java</p>
+<p class="tech-tag ml-2">Quality</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-blue-500">&gt;&gt;</span> TOOLKIT_INITIALIZED
+            </div>
+<div>
+                26 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>

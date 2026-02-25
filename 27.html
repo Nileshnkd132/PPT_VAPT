@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advantages of White Box Testing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #050a14;
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Pattern */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2310b981' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Checklist Items */
+        .checklist-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: 100%;
+            justify-content: center;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            background: rgba(13, 22, 41, 0.6);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-left: 4px solid #10b981;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .check-item:hover {
+            transform: translateX(10px);
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            flex-shrink: 0;
+        }
+
+        .check-icon {
+            color: #10b981;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.6));
+        }
+
+        /* Right Side Dashboard */
+        .dashboard-panel {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .shield-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .shield-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(0.9); opacity: 0.5; }
+        }
+
+        .stat-row {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            width: 100%;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #10b981;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% { transform: translateX(100%); }
+        }
+
+        .corner-marker {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border: 2px solid #10b981;
+            transition: all 0.3s ease;
+        }
+        .cm-tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+        .cm-tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+        .cm-bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+        .cm-br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+        /* Tech Decoration Lines */
+        .tech-line {
+            height: 1px;
+            background: rgba(16, 185, 129, 0.3);
+            width: 40px;
+            position: relative;
+        }
+        .tech-line::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -2px;
+            width: 4px;
+            height: 4px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-check-double text-green-500"></i>
+<p class="font-mono text-xs text-green-500 tracking-widest uppercase">Value Proposition</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                    Advantages of <span class="text-green-500" style="text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);">White Box Testing</span>
+</h1>
+</div>
+<div class="text-right">
+<p class="text-xs text-gray-500 font-mono mb-1">STATUS</p>
+<div class="flex items-center gap-2 justify-end">
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+<p class="text-sm font-bold text-white">OPTIMIZED</p>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex flex-1 px-12 pb-12 gap-12">
+<!-- Left Column: Checklist (60%) -->
+<div class="w-3/5 checklist-container">
+<!-- Item 1 -->
+<div class="check-item group">
+<div class="icon-box group-hover:bg-green-500/20 group-hover:border-green-500 transition-colors">
+<i class="fas fa-clock check-icon"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Early Detection</h3>
+<p class="text-sm text-gray-400">Identify and fix bugs during development phase, before deployment.</p>
+</div>
+<div class="absolute right-4 top-1/2 transform -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+<i class="fas fa-chevron-right text-green-500"></i>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="check-item group">
+<div class="icon-box group-hover:bg-green-500/20 group-hover:border-green-500 transition-colors">
+<i class="fas fa-code check-icon"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Improves Code Quality</h3>
+<p class="text-sm text-gray-400">Encourages clean coding practices and removal of dead code.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="check-item group">
+<div class="icon-box group-hover:bg-green-500/20 group-hover:border-green-500 transition-colors">
+<i class="fas fa-microscope check-icon"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Finds Hidden Logic Flaws</h3>
+<p class="text-sm text-gray-400">Reveals internal decision-making errors that Black Box testing might miss.</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="check-item group">
+<div class="icon-box group-hover:bg-green-500/20 group-hover:border-green-500 transition-colors">
+<i class="fas fa-shield-alt check-icon"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Strengthens Security Posture</h3>
+<p class="text-sm text-gray-400">Hardens the application from the inside out against advanced threats.</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="check-item group">
+<div class="icon-box group-hover:bg-green-500/20 group-hover:border-green-500 transition-colors">
+<i class="fas fa-chart-line check-icon"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Reduces Future Attack Risks</h3>
+<p class="text-sm text-gray-400">Minimizes the attack surface area available to malicious actors.</p>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Dashboard (40%) -->
+<div class="w-2/5 flex items-center justify-center">
+<div class="dashboard-panel w-full max-w-sm">
+<!-- Decorators -->
+<div class="corner-marker cm-tl"></div>
+<div class="corner-marker cm-tr"></div>
+<div class="corner-marker cm-bl"></div>
+<div class="corner-marker cm-br"></div>
+<!-- Shield Visual -->
+<div class="shield-container">
+<div class="shield-glow"></div>
+<i class="fas fa-shield-virus text-6xl text-green-500 relative z-10 drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]"></i>
+</div>
+<h2 class="text-2xl font-bold text-white mb-1">SYSTEM SECURE</h2>
+<p class="text-xs text-green-400 font-mono mb-6 tracking-widest">INTERNAL LOGIC VERIFIED</p>
+<!-- Stats -->
+<div class="w-full">
+<div class="stat-row">
+<p class="text-xs text-gray-400 font-mono">CODE COVERAGE</p>
+<p class="text-xs text-white font-bold font-mono">94%</p>
+</div>
+<div class="progress-bar mb-4">
+<div class="progress-fill" style="width: 94%;"></div>
+</div>
+<div class="stat-row">
+<p class="text-xs text-gray-400 font-mono">VULNERABILITIES</p>
+<p class="text-xs text-green-400 font-bold font-mono">0 CRITICAL</p>
+</div>
+<div class="stat-row">
+<p class="text-xs text-gray-400 font-mono">COMPLIANCE</p>
+<p class="text-xs text-white font-bold font-mono">PASS</p>
+</div>
+</div>
+<!-- Decorative Tech Lines -->
+<div class="absolute -left-12 top-1/2 flex flex-col gap-2">
+<div class="tech-line w-8 opacity-50"></div>
+<div class="tech-line w-12 opacity-80"></div>
+<div class="tech-line w-6 opacity-30"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-green-500">&gt;&gt;</span> BENEFIT_ANALYSIS_COMPLETE
+            </div>
+<div>
+                27 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>

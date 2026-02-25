@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MITRE ATT&amp;CK Relevant Techniques</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        /* Neon Effects */
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        .neon-text-red {
+            color: #ef4444;
+            text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+        }
+        
+        /* Technique Cards */
+        .tech-card {
+            background: rgba(13, 22, 41, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid #1e293b;
+            border-left: 4px solid #ef4444; /* Default to Red for Attack */
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tech-id-badge {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            font-family: 'Roboto Mono', monospace;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .prevention-badge {
+            background: rgba(0, 243, 255, 0.1);
+            color: #00f3ff;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.75rem;
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 4px;
+            padding: 2px 8px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .circuit-line {
+            position: absolute;
+            background: #1e293b;
+            z-index: 0;
+        }
+        
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Layer -->
+<div class="bg-grid"></div>
+<!-- Decorative Circuit Lines -->
+<div class="circuit-line top-24 left-0 w-32 h-[1px]"></div>
+<div class="circuit-line top-24 left-32 w-[1px] h-32"></div>
+<div class="circuit-line bottom-20 right-0 w-64 h-[1px]"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-12 pb-6 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<i class="fas fa-shield-virus text-cyan-500 text-xl"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Threat Prevention &amp; Defense</p>
+</div>
+<h1 class="text-5xl font-bold text-white tracking-tight">
+                MITRE ATT&amp;CK <span class="neon-text-cyan">Techniques</span>
+</h1>
+</div>
+<div class="w-16 h-16 border border-cyan-500/30 rounded-full flex items-center justify-center">
+<i class="fas fa-project-diagram text-2xl text-cyan-500/70"></i>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex-1 px-16 flex flex-col gap-6">
+<!-- Intro Text -->
+<div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 rounded-r-lg max-w-4xl">
+<p class="text-gray-300 text-lg">
+                White Box testing specifically targets and prevents these common adversary techniques defined in the MITRE ATT&amp;CK framework.
+            </p>
+</div>
+<!-- Grid of Techniques -->
+<div class="grid grid-cols-2 gap-6 mt-2">
+<!-- T1078 Card -->
+<div class="tech-card p-5 rounded-r-lg flex gap-5 items-start">
+<div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30 shrink-0">
+<i class="fas fa-id-card text-2xl text-red-400"></i>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-xl font-bold text-white">Valid Accounts</h3>
+<span class="tech-id-badge px-2 py-0.5 text-xs rounded font-bold">T1078</span>
+</div>
+<p class="text-gray-400 text-sm mb-2">Adversaries obtain and abuse credentials of existing accounts.</p>
+<div class="flex items-center gap-2">
+<i class="fas fa-shield-halved text-cyan-400 text-xs"></i>
+<span class="text-cyan-400 font-mono text-xs font-bold">PREVENTED: Hardcoded Credentials</span>
+</div>
+</div>
+</div>
+<!-- T1190 Card -->
+<div class="tech-card p-5 rounded-r-lg flex gap-5 items-start">
+<div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30 shrink-0">
+<i class="fas fa-globe text-2xl text-red-400"></i>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-xl font-bold text-white">Public-Facing App</h3>
+<span class="tech-id-badge px-2 py-0.5 text-xs rounded font-bold">T1190</span>
+</div>
+<p class="text-gray-400 text-sm mb-2">Exploiting weaknesses in an internet-facing computer or program.</p>
+<div class="flex items-center gap-2">
+<i class="fas fa-shield-halved text-cyan-400 text-xs"></i>
+<span class="text-cyan-400 font-mono text-xs font-bold">PREVENTED: SQL Injection</span>
+</div>
+</div>
+</div>
+<!-- T1068 Card -->
+<div class="tech-card p-5 rounded-r-lg flex gap-5 items-start">
+<div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30 shrink-0">
+<i class="fas fa-arrow-up-right-dots text-2xl text-red-400"></i>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-xl font-bold text-white">Privilege Escalation</h3>
+<span class="tech-id-badge px-2 py-0.5 text-xs rounded font-bold">T1068</span>
+</div>
+<p class="text-gray-400 text-sm mb-2">Adversaries exploit software vulnerabilities to elevate privileges.</p>
+<div class="flex items-center gap-2">
+<i class="fas fa-shield-halved text-cyan-400 text-xs"></i>
+<span class="text-cyan-400 font-mono text-xs font-bold">PREVENTED: Missing Authorization</span>
+</div>
+</div>
+</div>
+<!-- T1059 Card -->
+<div class="tech-card p-5 rounded-r-lg flex gap-5 items-start">
+<div class="w-12 h-12 bg-red-500/10 rounded-lg flex items-center justify-center border border-red-500/30 shrink-0">
+<i class="fas fa-terminal text-2xl text-red-400"></i>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-xl font-bold text-white">Command Execution</h3>
+<span class="tech-id-badge px-2 py-0.5 text-xs rounded font-bold">T1059</span>
+</div>
+<p class="text-gray-400 text-sm mb-2">Executing malicious commands via command-line interfaces.</p>
+<div class="flex items-center gap-2">
+<i class="fas fa-shield-halved text-cyan-400 text-xs"></i>
+<span class="text-cyan-400 font-mono text-xs font-bold">PREVENTED: Input Validation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Footer -->
+<div class="mt-auto mb-10 flex items-center justify-center gap-3 bg-green-500/10 border border-green-500/30 p-4 rounded-lg">
+<i class="fas fa-check-circle text-green-400 text-xl"></i>
+<p class="text-gray-200 font-medium">
+                Conclusion: <span class="text-green-400 font-bold">Secure coding</span> practices directly reduce the attack surface for these high-risk techniques.
+            </p>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 font-mono text-sm">
+        24 / 31
+    </div>
+</div>
+</body>
+</html>

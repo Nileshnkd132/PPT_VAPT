@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Why Security Testing is Important?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        /* Neon Effects */
+        .neon-border {
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        .neon-icon-box {
+            background: rgba(5, 10, 20, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(13, 22, 41, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        /* Criticality Levels */
+        .border-l-red { border-left: 4px solid #ef4444; }
+        .border-l-orange { border-left: 4px solid #f97316; }
+        .border-l-yellow { border-left: 4px solid #eab308; }
+        .border-l-purple { border-left: 4px solid #a855f7; }
+
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Circuit Lines */
+        .circuit-line {
+            position: absolute;
+            background: #1e293b;
+            z-index: 0;
+        }
+        
+        /* Data Flow Animation */
+        .data-flow {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+            width: 100px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Layer -->
+<div class="bg-grid"></div>
+<!-- Decorative Circuit Lines -->
+<div class="circuit-line top-20 right-0 w-64 h-[1px]"></div>
+<div class="circuit-line top-20 right-64 w-[1px] h-32"></div>
+<div class="circuit-line bottom-10 left-0 w-96 h-[1px]"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-10 pb-4 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<i class="fas fa-shield-virus text-cyan-500 text-xl"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Risk Landscape</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                Why <span class="neon-text-cyan">Security Testing</span> is Important?
+            </h1>
+</div>
+<div class="w-14 h-14 border border-cyan-500/30 rounded-full flex items-center justify-center">
+<i class="fas fa-exclamation text-2xl text-cyan-500/70"></i>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex-1 px-16 flex flex-col gap-6">
+<!-- Top Section: What Apps Handle -->
+<div class="flex flex-col gap-3">
+<h3 class="text-sm font-mono text-gray-400 uppercase tracking-wider flex items-center gap-2">
+<i class="fas fa-database text-cyan-500"></i> Modern Applications Handle:
+            </h3>
+<div class="grid grid-cols-4 gap-4">
+<!-- Financial -->
+<div class="neon-icon-box p-4 rounded-lg flex flex-col items-center justify-center gap-2 text-center group hover:bg-cyan-900/10 transition-colors">
+<i class="fas fa-money-bill-wave text-2xl text-green-400 mb-1"></i>
+<p class="text-sm font-bold text-gray-200">Financial Transactions</p>
+</div>
+<!-- Personal Info -->
+<div class="neon-icon-box p-4 rounded-lg flex flex-col items-center justify-center gap-2 text-center group hover:bg-cyan-900/10 transition-colors">
+<i class="fas fa-id-card text-2xl text-blue-400 mb-1"></i>
+<p class="text-sm font-bold text-gray-200">Personal Information</p>
+</div>
+<!-- Auth -->
+<div class="neon-icon-box p-4 rounded-lg flex flex-col items-center justify-center gap-2 text-center group hover:bg-cyan-900/10 transition-colors">
+<i class="fas fa-key text-2xl text-yellow-400 mb-1"></i>
+<p class="text-sm font-bold text-gray-200">Authentication Systems</p>
+</div>
+<!-- Cloud -->
+<div class="neon-icon-box p-4 rounded-lg flex flex-col items-center justify-center gap-2 text-center group hover:bg-cyan-900/10 transition-colors">
+<i class="fas fa-cloud text-2xl text-cyan-400 mb-1"></i>
+<p class="text-sm font-bold text-gray-200">Cloud Data Storage</p>
+</div>
+</div>
+</div>
+<!-- Middle Section: Consequences -->
+<div class="flex flex-col gap-3 flex-1">
+<h3 class="text-sm font-mono text-red-400 uppercase tracking-wider flex items-center gap-2">
+<i class="fas fa-radiation text-red-500"></i> If Vulnerabilities Remain Undetected:
+            </h3>
+<div class="grid grid-cols-2 gap-4 h-full">
+<!-- Data Breaches -->
+<div class="glass-card border-l-red p-4 rounded-r-lg flex items-center gap-4">
+<div class="w-10 h-10 bg-red-500/10 rounded-full flex items-center justify-center shrink-0">
+<i class="fas fa-user-lock text-red-400"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white">Data Breaches</h4>
+<p class="text-xs text-gray-400">Critical exposure of sensitive user and system data.</p>
+</div>
+</div>
+<!-- Financial Loss -->
+<div class="glass-card border-l-orange p-4 rounded-r-lg flex items-center gap-4">
+<div class="w-10 h-10 bg-orange-500/10 rounded-full flex items-center justify-center shrink-0">
+<i class="fas fa-chart-line-down text-orange-400"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white">Financial Loss</h4>
+<p class="text-xs text-gray-400">Direct theft, recovery costs, and operational downtime.</p>
+</div>
+</div>
+<!-- Legal Penalties -->
+<div class="glass-card border-l-yellow p-4 rounded-r-lg flex items-center gap-4">
+<div class="w-10 h-10 bg-yellow-500/10 rounded-full flex items-center justify-center shrink-0">
+<i class="fas fa-gavel text-yellow-400"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white">Legal Penalties</h4>
+<p class="text-xs text-gray-400">Compliance fines (GDPR, HIPAA) and lawsuits.</p>
+</div>
+</div>
+<!-- Reputation Damage -->
+<div class="glass-card border-l-purple p-4 rounded-r-lg flex items-center gap-4">
+<div class="w-10 h-10 bg-purple-500/10 rounded-full flex items-center justify-center shrink-0">
+<i class="fas fa-thumbs-down text-purple-400"></i>
+</div>
+<div>
+<h4 class="text-lg font-bold text-white">Reputation Damage</h4>
+<p class="text-xs text-gray-400">Loss of customer trust and brand value.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Alert/Summary Box -->
+<div class="mt-2 mb-8 flex items-center gap-4 bg-cyan-900/20 border border-cyan-500/30 p-4 rounded-lg neon-border">
+<div class="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center shrink-0">
+
+</div>
+<p class="text-gray-200 text-lg">
+<span class="font-mono text-cyan-400 font-bold">KEY OBJECTIVE:</span> Security testing drastically reduces the <span class="italic text-white">attack surface</span> before deployment.
+            </p>
+</div>
+</div>
+<!-- Footer Page Number -->
+
+</div>
+</body>
+</html>

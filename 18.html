@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cyclomatic Complexity Example</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Terminal Window Styling */
+        .terminal-window {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .terminal-dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .terminal-body {
+            padding: 24px;
+            background-color: #0f172a;
+            color: #d1d5db;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            position: relative;
+            flex: 1;
+        }
+
+        /* Line Numbers */
+        .line-num {
+            color: #475569;
+            margin-right: 20px;
+            display: inline-block;
+            width: 24px;
+            text-align: right;
+            user-select: none;
+        }
+
+        /* Syntax Highlighting */
+        .token-keyword { color: #c678dd; font-weight: bold; } /* Purple */
+        .token-string { color: #98c379; } /* Green */
+        .token-op { color: #56b6c2; } /* Cyan */
+        .token-func { color: #61afef; } /* Blue */
+        .token-bool { color: #d19a66; } /* Orange */
+        .token-comment { color: #5c6370; font-style: italic; }
+
+        /* Decision Indicators in Code */
+        .decision-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            background: rgba(198, 120, 221, 0.15);
+            border: 1px solid rgba(198, 120, 221, 0.4);
+            border-radius: 4px;
+            color: #e0aaff;
+            font-size: 0.75rem;
+            margin-left: 15px;
+            vertical-align: middle;
+            position: absolute;
+            right: 20px;
+        }
+
+        /* Calculation Card */
+        .calc-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .calc-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0; width: 4px;
+            background-color: #56b6c2;
+        }
+
+        /* Path visualizer */
+        .path-node {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.5);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .path-icon {
+            margin-right: 12px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(86, 182, 194, 0.2);
+            border-radius: 50%;
+            color: #56b6c2;
+            font-size: 0.7rem;
+        }
+
+        /* Scan Line Animation */
+        .scan-line {
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: rgba(86, 182, 194, 0.5); /* Cyan tint */
+            animation: scan 5s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(86, 182, 194, 0.8);
+        }
+        @keyframes scan { 
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .highlight-text {
+            text-shadow: 0 0 10px rgba(86, 182, 194, 0.5);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-project-diagram text-cyan-400"></i>
+<p class="font-mono text-xs text-cyan-400 tracking-widest uppercase">Metric Analysis</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                    Cyclomatic <span class="text-cyan-400 highlight-text">Complexity</span>
+</h1>
+</div>
+<div class="font-mono text-xs text-gray-500">
+<i class="fas fa-terminal mr-2"></i>EXAMPLE_CALCULATION_01
+            </div>
+</div>
+<!-- Main Content -->
+<div class="flex flex-1 px-12 pb-12 gap-12 relative z-10">
+<!-- Left Column: Code Block (Terminal) -->
+<div class="w-7/12 flex flex-col">
+<div class="terminal-window">
+<div class="scan-line"></div>
+<div class="terminal-header">
+<div class="terminal-dots">
+<div class="dot dot-red"></div>
+<div class="dot dot-yellow"></div>
+<div class="dot dot-green"></div>
+</div>
+<div class="ml-4 text-xs text-gray-400 font-mono">access_control.py</div>
+<div class="ml-auto text-xs text-gray-500 font-mono"><i class="fas fa-code-branch text-xs mr-1"></i>Complexity: High</div>
+</div>
+<div class="terminal-body">
+<!-- Code Lines -->
+<div class="relative">
+<!-- Line 1 -->
+<div class="mb-2 flex items-center relative">
+<span class="line-num">1</span>
+<span><span class="token-keyword">if</span> role <span class="token-op">==</span> <span class="token-string">"admin"</span>:</span>
+<span class="decision-badge"><i class="fas fa-diamond text-[10px] mr-1"></i> Point 1</span>
+</div>
+<!-- Line 2 -->
+<div class="mb-2 flex items-center relative">
+<span class="line-num">2</span>
+<span class="pl-8"><span class="token-keyword">if</span> active <span class="token-op">==</span> <span class="token-bool">True</span>:</span>
+<span class="decision-badge" style="top: 4px;"><i class="fas fa-diamond text-[10px] mr-1"></i> Point 2</span>
+</div>
+<!-- Line 3 -->
+<div class="mb-2 flex items-center">
+<span class="line-num">3</span>
+<span class="pl-16"><span class="token-func">grant_access</span>()</span>
+</div>
+<!-- Line 4 -->
+<div class="mb-2 flex items-center">
+<span class="line-num">4</span>
+<span class="pl-8"><span class="token-keyword">else</span>:</span>
+</div>
+<!-- Line 5 -->
+<div class="mb-2 flex items-center">
+<span class="line-num">5</span>
+<span class="pl-16"><span class="token-func">deny_access</span>()</span>
+</div>
+<!-- Line 6 -->
+<div class="mb-2 flex items-center">
+<span class="line-num">6</span>
+<span><span class="token-keyword">else</span>:</span>
+</div>
+<!-- Line 7 -->
+<div class="mb-2 flex items-center">
+<span class="line-num">7</span>
+<span class="pl-8"><span class="token-func">deny_access</span>()</span>
+</div>
+</div>
+<!-- Logic Visualization at bottom of terminal -->
+<div class="absolute bottom-6 left-6 right-6 border-t border-gray-700 pt-4">
+<div class="flex items-center justify-between text-sm font-mono">
+<div class="text-gray-400">
+<span class="text-purple-400 font-bold">D</span> = Decision Points
+                        </div>
+<div class="flex gap-4">
+<span class="bg-purple-500/10 text-purple-300 px-2 py-1 rounded border border-purple-500/20">role check</span>
+<span class="bg-purple-500/10 text-purple-300 px-2 py-1 rounded border border-purple-500/20">active check</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Explanations & Test Cases -->
+<div class="w-5/12 flex flex-col h-full">
+<!-- Formula Card -->
+<div class="calc-card">
+<h3 class="text-white text-sm uppercase tracking-widest font-bold mb-4 flex justify-between">
+                    Complexity Formula
+                    <i class="fas fa-calculator text-cyan-400"></i>
+</h3>
+<div class="flex items-center justify-between bg-black/30 p-4 rounded-lg border border-white/5">
+<div class="text-gray-400 font-mono text-lg">M = D + 1</div>
+<div class="text-gray-500"><i class="fas fa-arrow-right"></i></div>
+<div class="font-mono text-xl">
+<span class="text-purple-400">2</span> <span class="text-gray-500">+</span> <span class="text-gray-300">1</span>
+</div>
+<div class="text-gray-500"><i class="fas fa-equals"></i></div>
+<div class="text-5xl font-bold text-cyan-400 highlight-text">3</div>
+</div>
+<p class="text-xs text-gray-400 mt-3 text-right">Result: McCabe's Cyclomatic Complexity</p>
+</div>
+<!-- Required Test Cases -->
+<div class="flex-1 flex flex-col">
+<h3 class="text-gray-400 text-xs uppercase tracking-widest font-bold mb-3">
+                    Minimum Independent Paths (3)
+                </h3>
+<div class="space-y-2">
+<!-- Path 1 -->
+<div class="path-node">
+<div class="path-icon">1</div>
+<div class="flex-1">
+<div class="text-xs text-gray-400">Path 1 (Success)</div>
+<div class="text-xs text-white"><span class="text-purple-400">admin</span> &amp; <span class="text-orange-300">active</span> → <span class="text-green-400">Grant</span></div>
+</div>
+<i class="fas fa-check text-green-500 text-xs"></i>
+</div>
+<!-- Path 2 -->
+<div class="path-node">
+<div class="path-icon">2</div>
+<div class="flex-1">
+<div class="text-xs text-gray-400">Path 2 (Inactive)</div>
+<div class="text-xs text-white"><span class="text-purple-400">admin</span> &amp; <span class="text-red-400">!active</span> → <span class="text-red-400">Deny</span></div>
+</div>
+<i class="fas fa-times text-red-500 text-xs"></i>
+</div>
+<!-- Path 3 -->
+<div class="path-node">
+<div class="path-icon">3</div>
+<div class="flex-1">
+<div class="text-xs text-gray-400">Path 3 (Unauthorized)</div>
+<div class="text-xs text-white"><span class="text-red-400">!admin</span> → <span class="text-red-400">Deny</span></div>
+</div>
+<i class="fas fa-ban text-gray-500 text-xs"></i>
+</div>
+</div>
+</div>
+<!-- Bottom Warning -->
+<div class="mt-auto pt-4 border-t border-gray-800">
+<div class="flex items-center gap-3 text-yellow-500 bg-yellow-500/5 p-3 rounded border border-yellow-500/10">
+<i class="fas fa-lightbulb text-xl"></i>
+<div>
+<p class="font-bold text-sm">Testing Requirement</p>
+<p class="text-xs text-gray-400">You must execute at least <strong class="text-white">3 distinct test cases</strong> to achieve 100% logic coverage.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-cyan-500">&gt;&gt;</span> STRUCTURAL_METRICS
+            </div>
+<div>
+                18 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>

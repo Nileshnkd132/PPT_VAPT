@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Statement Coverage</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+        
+        /* Terminal Window Styling */
+        .terminal-window {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .terminal-header {
+            background-color: #1e293b;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .terminal-dots { display: flex; gap: 8px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .terminal-body {
+            padding: 24px;
+            background-color: #0f172a;
+            color: #d1d5db;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            position: relative;
+            flex: 1;
+        }
+
+        /* Line Numbers */
+        .line-num {
+            color: #475569;
+            margin-right: 24px;
+            display: inline-block;
+            width: 24px;
+            text-align: right;
+            user-select: none;
+        }
+
+        /* Syntax Highlighting */
+        .token-keyword { color: #c678dd; } /* Purple */
+        .token-string { color: #98c379; } /* Green */
+        .token-op { color: #56b6c2; } /* Cyan */
+        .token-func { color: #61afef; } /* Blue */
+        .token-comment { color: #5c6370; font-style: italic; }
+
+        /* Execution Indicators */
+        .exec-indicator {
+            position: absolute;
+            right: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .exec-true { color: #10b981; }
+        .exec-false { color: #64748b; opacity: 0.5; }
+
+        /* Test Case Cards */
+        .test-case-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left-width: 4px;
+            padding: 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        .test-case-card:hover {
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateX(4px);
+        }
+        .case-active { border-left-color: #10b981; }
+        .case-inactive { border-left-color: #64748b; opacity: 0.7; }
+        
+        /* Scan Line Animation */
+        .scan-line {
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: rgba(192, 132, 252, 0.5); /* Purple tint */
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.8);
+        }
+        @keyframes scan { 
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .code-annotation {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-6 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-code text-purple-400"></i>
+<p class="font-mono text-xs text-purple-400 tracking-widest uppercase">Coverage Analysis</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                    Statement <span class="text-purple-400" style="text-shadow: 0 0 15px rgba(192, 132, 252, 0.4);">Coverage</span>
+</h1>
+</div>
+<div class="font-mono text-xs text-gray-500">
+<i class="fas fa-terminal mr-2"></i>EXAMPLE_CODE_BLOCK_01
+            </div>
+</div>
+<!-- Main Content -->
+<div class="flex flex-1 px-12 pb-12 gap-12 relative z-10">
+<!-- Left Column: Code Block (Terminal) -->
+<div class="w-7/12 flex flex-col">
+<div class="terminal-window">
+<div class="scan-line"></div>
+<div class="terminal-header">
+<div class="terminal-dots">
+<div class="dot dot-red"></div>
+<div class="dot dot-yellow"></div>
+<div class="dot dot-green"></div>
+</div>
+<div class="ml-4 text-xs text-gray-400 font-mono">auth_module.py</div>
+<div class="ml-auto text-xs text-gray-500 font-mono"><i class="fas fa-lock text-xs mr-1"></i>Read-Only</div>
+</div>
+<div class="terminal-body">
+<!-- Code Lines -->
+<div class="relative">
+<div class="mb-1 flex items-center">
+<span class="line-num">1</span>
+<span><span class="token-keyword">if</span> user <span class="token-op">==</span> <span class="token-string">"admin"</span>:</span>
+<span class="exec-indicator exec-true" style="top: 4px;"><i class="fas fa-check"></i> Executed</span>
+</div>
+<div class="mb-1 flex items-center">
+<span class="line-num">2</span>
+<span class="pl-8"><span class="token-func">print</span>(<span class="token-string">"Welcome Admin"</span>)</span>
+<span class="exec-indicator exec-true" style="top: 40px;"><i class="fas fa-check"></i> Executed</span>
+</div>
+<div class="mb-1 flex items-center">
+<span class="line-num">3</span>
+<span><span class="token-keyword">else</span>:</span>
+<span class="exec-indicator exec-false" style="top: 76px;"><i class="fas fa-ban"></i> Not Covered</span>
+</div>
+<div class="mb-1 flex items-center">
+<span class="line-num">4</span>
+<span class="pl-8"><span class="token-func">print</span>(<span class="token-string">"Access Denied"</span>)</span>
+<span class="exec-indicator exec-false" style="top: 112px;"><i class="fas fa-ban"></i> Not Covered</span>
+</div>
+</div>
+<!-- Inline Annotation for scenario -->
+<div class="absolute bottom-6 left-6 right-6 border-t border-gray-700 pt-4">
+<div class="flex items-center text-sm text-gray-400 font-mono">
+<i class="fas fa-info-circle text-purple-400 mr-2"></i>
+<span>Current State: Only <strong class="text-white">50%</strong> lines executed.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Explanations & Test Cases -->
+<div class="w-5/12 flex flex-col gap-6 justify-center">
+<!-- Definition -->
+<div class="bg-gray-900/50 p-4 rounded-lg border border-gray-700">
+<p class="text-lg text-white mb-2 font-bold">Concept Definition</p>
+<p class="text-gray-300 leading-relaxed text-sm">
+                        Ensures <span class="text-purple-400 font-bold">every line of code</span> executes at least once. It's the most basic metric to verify that no code is "dead" or unreachable.
+                    </p>
+</div>
+<!-- Test Cases Section -->
+<div class="space-y-4">
+<p class="text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Test Scenarios</p>
+<!-- Case 1 (Running) -->
+<div class="test-case-card case-active">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-green-400 font-bold font-mono text-sm">Test Case 1</h4>
+<span class="text-[10px] bg-green-500/20 text-green-300 px-2 py-0.5 rounded uppercase">Running</span>
+</div>
+<p class="font-mono text-white text-sm bg-black/40 p-2 rounded mb-1 border border-white/10">user = "admin"</p>
+<div class="code-annotation">
+<i class="fas fa-arrow-right text-xs"></i> Covers lines 1 &amp; 2 (True Branch)
+                        </div>
+</div>
+<!-- Case 2 (Missing) -->
+<div class="test-case-card case-inactive border-l-gray-600">
+<div class="flex justify-between items-center mb-1">
+<h4 class="text-gray-400 font-bold font-mono text-sm">Test Case 2</h4>
+<span class="text-[10px] bg-gray-700 text-gray-400 px-2 py-0.5 rounded uppercase">Missing</span>
+</div>
+<p class="font-mono text-gray-400 text-sm bg-black/40 p-2 rounded mb-1 border border-white/5">user = "guest"</p>
+<div class="code-annotation">
+<i class="fas fa-arrow-right text-xs"></i> Would cover lines 3 &amp; 4 (False Branch)
+                        </div>
+</div>
+</div>
+<!-- Warning Box -->
+<div class="mt-auto bg-red-500/10 border border-red-500/30 p-4 rounded flex items-start gap-3">
+<div class="bg-red-500/20 p-2 rounded-full">
+<i class="fas fa-exclamation-triangle text-red-400 text-sm"></i>
+</div>
+<div>
+<p class="text-red-400 font-bold text-sm uppercase">Risk Alert</p>
+<p class="text-gray-300 text-xs mt-1">
+                            Without Test Case 2, the <code>else</code> block remains completely untested, hiding potential bugs in access denial logic.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-purple-500">&gt;&gt;</span> STATIC_ANALYSIS_PHASE
+            </div>
+<div>
+                12 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>

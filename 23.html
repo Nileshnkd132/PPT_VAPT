@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>White Box Testing &amp; MITRE ATT&amp;CK</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        /* Neon Effects */
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        .neon-box-border {
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+        }
+
+        /* Card Styles */
+        .glass-card {
+            background: rgba(13, 22, 41, 0.7);
+            backdrop-filter: blur(4px);
+            border-left: 4px solid #334155;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateX(5px);
+            background: rgba(13, 22, 41, 0.9);
+        }
+        .glass-card.cyan { border-color: #00f3ff; }
+        .glass-card.red { border-color: #ef4444; }
+        .glass-card.purple { border-color: #a855f7; }
+
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Circuit Lines */
+        .circuit-line {
+            position: absolute;
+            background: #1e293b;
+            z-index: 0;
+        }
+        
+        /* MITRE specific styling */
+        .mitre-logo-bg {
+            background: radial-gradient(circle at center, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Layer -->
+<div class="bg-grid"></div>
+<!-- Decorative Circuit Lines -->
+<div class="circuit-line top-24 left-0 w-32 h-[1px]"></div>
+<div class="circuit-line top-24 left-32 w-[1px] h-32"></div>
+<div class="circuit-line bottom-12 right-0 w-64 h-[1px]"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-12 pb-6 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<i class="fas fa-shield-virus text-cyan-500 text-xl"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Threat Intelligence Integration</p>
+</div>
+<h1 class="text-5xl font-bold text-white tracking-tight">
+                White Box &amp; <span class="neon-text-cyan">MITRE ATT&amp;CK</span>
+</h1>
+</div>
+<div class="w-16 h-16 border border-cyan-500/30 rounded-full flex items-center justify-center">
+<i class="fas fa-project-diagram text-2xl text-cyan-500/70"></i>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex-1 px-16 flex gap-10 items-center">
+<!-- Left Column: Content -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Intro Box -->
+<div class="glass-card cyan p-6 rounded-r-lg">
+<p class="text-lg leading-relaxed text-gray-200">
+<span class="font-bold text-cyan-400">White box testing</span> is a critical defensive layer that helps prevent specific adversary techniques defined by the <span class="font-bold text-white">MITRE ATT&amp;CK</span> framework.
+                </p>
+</div>
+<!-- List Items -->
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-purple-500/10 border border-purple-500/30 flex items-center justify-center flex-shrink-0 mt-1">
+<i class="fas fa-book-open text-purple-400"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Knowledge Base</h3>
+<p class="text-gray-400 text-sm mt-1">MITRE ATT&amp;CK documents real-world adversary tactics, techniques, and procedures (TTPs) based on actual observations.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-red-500/10 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-1">
+<i class="fas fa-link text-red-400"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Strategic Link</h3>
+<p class="text-gray-400 text-sm mt-1">It creates a direct link between <span class="text-cyan-400">secure code review</span> (prevention) and <span class="text-red-400">threat intelligence</span> (attack simulation).</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-green-500/10 border border-green-500/30 flex items-center justify-center flex-shrink-0 mt-1">
+<i class="fas fa-shield-alt text-green-400"></i>
+</div>
+<div>
+<h3 class="text-xl font-bold text-white">Proactive Defense</h3>
+<p class="text-gray-400 text-sm mt-1">By identifying code flaws that map to ATT&amp;CK techniques, organizations can block attack paths before they exist in production.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Graphic -->
+<div class="w-[480px] h-[400px] relative neon-box-border bg-[#0a1120] rounded-lg p-6 flex flex-col items-center justify-center mitre-logo-bg">
+<!-- Diagram -->
+<div class="relative w-full h-full flex flex-col justify-between">
+<!-- Top Node -->
+<div class="flex justify-center">
+<div class="bg-gray-800 border border-gray-600 px-6 py-3 rounded text-center w-48 shadow-lg z-10">
+<p class="text-cyan-400 font-mono font-bold text-sm">White Box Testing</p>
+<p class="text-xs text-gray-500">Source Code Analysis</p>
+</div>
+</div>
+<!-- Connection Lines SVG -->
+<div class="absolute inset-0 z-0">
+<svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<!-- Lines from Top to Middle -->
+<line stroke="#334155" stroke-dasharray="4" stroke-width="2" x1="50%" x2="20%" y1="60" y2="180"></line>
+<line stroke="#334155" stroke-dasharray="4" stroke-width="2" x1="50%" x2="50%" y1="60" y2="180"></line>
+<line stroke="#334155" stroke-dasharray="4" stroke-width="2" x1="50%" x2="80%" y1="60" y2="180"></line>
+</svg>
+</div>
+<!-- Middle Layer: Vulnerabilities -->
+<div class="flex justify-between items-center px-4 mt-8">
+<div class="bg-red-900/20 border border-red-500/30 p-2 rounded text-center w-28">
+<i class="fas fa-bug text-red-400 mb-1"></i>
+<p class="text-[10px] text-red-300 font-mono">SQLi</p>
+</div>
+<div class="bg-red-900/20 border border-red-500/30 p-2 rounded text-center w-28">
+<i class="fas fa-key text-red-400 mb-1"></i>
+<p class="text-[10px] text-red-300 font-mono">Weak Auth</p>
+</div>
+<div class="bg-red-900/20 border border-red-500/30 p-2 rounded text-center w-28">
+<i class="fas fa-terminal text-red-400 mb-1"></i>
+<p class="text-[10px] text-red-300 font-mono">Cmd Inj</p>
+</div>
+</div>
+<!-- Arrow Down -->
+<div class="flex justify-center my-2">
+<i class="fas fa-arrow-down text-gray-600"></i>
+</div>
+<!-- Bottom Node -->
+<div class="flex justify-center">
+<div class="bg-[#1a1a2e] border border-purple-500/50 px-6 py-4 rounded text-center w-64 shadow-[0_0_15px_rgba(168,85,247,0.2)] z-10">
+<div class="flex justify-center mb-2">
+<i class="fas fa-th text-purple-400 text-2xl"></i>
+</div>
+<p class="text-white font-bold tracking-wider">MITRE ATT&amp;CK</p>
+<p class="text-xs text-purple-300 mt-1">Tactic &amp; Technique Mapping</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 font-mono text-sm">
+        23 / 31
+    </div>
+</div>
+</body>
+</html>

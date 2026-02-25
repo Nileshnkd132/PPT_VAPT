@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Where is White Box Testing Used?</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%2300f3ff' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+        
+        /* Neon Effects */
+        .neon-text-cyan {
+            color: #00f3ff;
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+        }
+        
+        /* Card Styles */
+        .glass-card {
+            background: rgba(13, 22, 41, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left-width: 4px;
+            transition: all 0.3s ease;
+        }
+        .glass-card.cyan { border-left-color: #00f3ff; }
+        .glass-card.blue { border-left-color: #3b82f6; }
+        .glass-card.purple { border-left-color: #a855f7; }
+        .glass-card.green { border-left-color: #10b981; }
+        .glass-card.orange { border-left-color: #f97316; }
+        .glass-card.pink { border-left-color: #ec4899; }
+
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Circuit Lines */
+        .circuit-line {
+            position: absolute;
+            background: #1e293b;
+            z-index: 0;
+        }
+        
+        /* Icon Box */
+        .icon-box {
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Layer -->
+<div class="bg-grid"></div>
+<!-- Decorative Circuit Lines -->
+<div class="circuit-line top-10 left-0 w-32 h-[1px]"></div>
+<div class="circuit-line top-10 left-32 w-[1px] h-20"></div>
+<div class="circuit-line bottom-20 right-0 w-64 h-[1px]"></div>
+<div class="circuit-line bottom-20 right-64 w-[1px] h-10"></div>
+<!-- Header -->
+<div class="relative z-10 px-16 pt-12 pb-6 flex items-center justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<i class="fas fa-crosshairs text-cyan-500 text-xl"></i>
+<p class="font-mono text-xs text-cyan-500 tracking-widest uppercase">Target Environments</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                Where is <span class="neon-text-cyan">White Box Testing</span> Used?
+            </h1>
+</div>
+<div class="w-16 h-16 border border-cyan-500/30 rounded-full flex items-center justify-center bg-cyan-900/10 backdrop-blur-sm">
+<i class="fas fa-globe text-2xl text-cyan-500/80"></i>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="relative z-10 flex-1 px-16 flex flex-col">
+<!-- Grid Layout -->
+<div class="grid grid-cols-2 gap-x-12 gap-y-6 mt-4">
+<!-- Item 1: Banking -->
+<div class="glass-card cyan p-5 rounded-r-lg flex items-center gap-5">
+<div class="icon-box border-cyan-500/30">
+<i class="fas fa-building-columns text-xl text-cyan-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">Banking Applications</h3>
+<p class="text-sm text-gray-400 font-mono mt-1">High-value transaction security</p>
+</div>
+</div>
+<!-- Item 2: Cloud -->
+<div class="glass-card blue p-5 rounded-r-lg flex items-center gap-5">
+<div class="icon-box border-blue-500/30">
+<i class="fas fa-cloud text-xl text-blue-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">Cloud-based Apps</h3>
+<p class="text-sm text-gray-400 font-mono mt-1">Multi-tenant data isolation</p>
+</div>
+</div>
+<!-- Item 3: E-commerce -->
+<div class="glass-card purple p-5 rounded-r-lg flex items-center gap-5">
+<div class="icon-box border-purple-500/30">
+<i class="fas fa-cart-shopping text-xl text-purple-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">E-commerce Systems</h3>
+<p class="text-sm text-gray-400 font-mono mt-1">Payment gateway integration</p>
+</div>
+</div>
+<!-- Item 4: APIs -->
+<div class="glass-card orange p-5 rounded-r-lg flex items-center gap-5">
+<div class="icon-box border-orange-500/30">
+<i class="fas fa-plug text-xl text-orange-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">APIs &amp; Microservices</h3>
+<p class="text-sm text-gray-400 font-mono mt-1">Inter-service communication</p>
+</div>
+</div>
+<!-- Item 5: Government -->
+<div class="glass-card green p-5 rounded-r-lg flex items-center gap-5">
+<div class="icon-box border-green-500/30">
+<i class="fas fa-landmark text-xl text-green-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">Government Portals</h3>
+<p class="text-sm text-gray-400 font-mono mt-1">Citizen data protection</p>
+</div>
+</div>
+<!-- Item 6: Authentication -->
+<div class="glass-card pink p-5 rounded-r-lg flex items-center gap-5">
+<div class="icon-box border-pink-500/30">
+<i class="fas fa-fingerprint text-xl text-pink-400"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">Login Modules</h3>
+<p class="text-sm text-gray-400 font-mono mt-1">Identity &amp; access management</p>
+</div>
+</div>
+</div>
+<!-- Bottom Statement -->
+<div class="mt-auto mb-10">
+<div class="relative bg-gradient-to-r from-cyan-900/40 to-transparent border border-cyan-500/30 rounded-lg p-5 flex items-center gap-5 overflow-hidden">
+<div class="absolute inset-0 bg-cyan-500/5"></div>
+<div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center shrink-0 z-10 border border-cyan-400/50">
+<i class="fas fa-shield-alt text-xl text-cyan-300"></i>
+</div>
+<div class="z-10">
+<p class="text-lg text-gray-200">
+                    Any system handling <span class="text-cyan-400 font-bold">sensitive data</span> requires comprehensive white box testing.
+                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 font-mono text-sm">
+        08 / 31
+    </div>
+</div>
+</body>
+</html>

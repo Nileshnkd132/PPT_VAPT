@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Limitations of White Box Testing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #050a14; 
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        .slide-container { 
+            width: 1280px; 
+            height: 720px; 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        /* Background & Grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M0 0h40M0 0v40' stroke='%23f59e0b' stroke-opacity='0.03' stroke-width='1'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Replaced gradient vignette with solid subtle overlay for consistency */
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(5, 10, 20, 0.6);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Typography */
+        .font-mono { font-family: 'Roboto Mono', monospace; }
+
+        /* Custom Card Styles */
+        .warning-card {
+            background: rgba(13, 22, 41, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-left: 4px solid #f59e0b;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warning-card:hover {
+            border-color: rgba(245, 158, 11, 0.6);
+            transform: translateX(5px);
+        }
+
+        /* Alert Box */
+        .alert-box-main {
+            background: rgba(6, 182, 212, 0.05); /* Cyan tint */
+            border: 1px dashed rgba(6, 182, 212, 0.4);
+            border-radius: 8px;
+        }
+        
+        /* Hacker Lines */
+        .hacker-line {
+            height: 1px;
+            background-color: #f59e0b;
+            opacity: 0.3;
+            margin: 10px 0;
+        }
+
+        /* Icon Glow */
+        .icon-glow-orange {
+            filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.6));
+        }
+        
+        .icon-glow-cyan {
+            filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));
+        }
+
+        /* Diagram Container */
+        .limit-diagram {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .pulse-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background -->
+<div class="bg-grid"></div>
+<div class="bg-overlay"></div>
+<!-- Header -->
+<div class="relative z-10 px-12 pt-10 mb-2 flex justify-between items-end border-b border-gray-800 pb-4">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<i class="fas fa-exclamation-circle text-orange-500 icon-glow-orange"></i>
+<p class="font-mono text-xs text-orange-500 tracking-widest uppercase">Operational Constraints</p>
+</div>
+<h1 class="text-4xl font-bold text-white tracking-tight">
+                    Limitations of <span class="text-orange-500">White Box Testing</span>
+</h1>
+</div>
+<div class="font-mono text-xs text-gray-500 border border-gray-800 px-3 py-1 rounded bg-black/40">
+<i class="fas fa-gauge-high mr-2 text-orange-500"></i>IMPACT: HIGH
+            </div>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex flex-1 px-12 pb-12 gap-12 pt-6">
+<!-- Left Column: Concept & Visual (35%) -->
+<div class="w-1/3 flex flex-col">
+<!-- Visual Anchor -->
+<div class="h-48 mb-6 relative limit-diagram bg-gray-900/30 rounded-xl border border-gray-800">
+<div class="pulse-circle"></div>
+<div class="text-center z-20">
+<i class="fas fa-scale-unbalanced text-6xl text-gray-600 mb-2"></i>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+<i class="fas fa-ban text-3xl text-orange-500 icon-glow-orange"></i>
+</div>
+</div>
+<div class="absolute bottom-2 w-full text-center">
+<p class="font-mono text-[10px] text-orange-400 tracking-widest">RESOURCE_CONSTRAINT_DETECTED</p>
+</div>
+</div>
+<!-- Definition Box -->
+<div class="bg-gray-900/80 border border-gray-700 p-6 rounded-xl flex-1 relative">
+<div class="absolute -top-3 left-4 bg-gray-900 px-2 text-orange-400 text-xs font-mono border border-orange-900 rounded">ANALYSIS</div>
+<p class="text-xl text-white font-light leading-relaxed mb-4">
+                        While powerful, White Box Testing is <span class="text-orange-400 font-bold">not a silver bullet</span>.
+                    </p>
+<div class="hacker-line"></div>
+<p class="text-sm text-gray-400 leading-relaxed">
+                        It requires deep access and significant resources, often missing issues that only manifest in a live production environment.
+                    </p>
+</div>
+</div>
+<!-- Right Column: Warnings & Examples (65%) -->
+<div class="w-2/3 flex flex-col gap-4">
+<!-- Section Title -->
+<p class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-1 flex items-center">
+<i class="fas fa-list-check mr-2"></i> Key Limitations &amp; Challenges
+                </p>
+<!-- Warning Card 1: Time Consuming -->
+<div class="warning-card p-4 rounded-r-lg">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-orange-500/10 flex items-center justify-center shrink-0 border border-orange-500/20">
+<i class="fas fa-hourglass-half text-orange-500 text-lg icon-glow-orange"></i>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-lg font-bold text-white">Time-Consuming</h3>
+<span class="text-[10px] bg-orange-900/50 text-orange-300 px-2 py-0.5 rounded font-mono border border-orange-800">RESOURCE INTENSIVE</span>
+</div>
+<p class="text-gray-300 text-sm">
+                                Analyzing every line of code and path takes significantly longer than black-box scans.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Warning Card 2: Expertise -->
+<div class="warning-card p-4 rounded-r-lg border-l-blue-500" style="border-left-color: #3b82f6; border-color: rgba(59, 130, 246, 0.2);">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-blue-500/10 flex items-center justify-center shrink-0 border border-blue-500/20">
+<i class="fas fa-brain text-blue-500 text-lg"></i>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-lg font-bold text-white">Requires Code Expertise</h3>
+<span class="text-[10px] bg-blue-900/50 text-blue-300 px-2 py-0.5 rounded font-mono border border-blue-800">SKILL GAP</span>
+</div>
+<p class="text-gray-300 text-sm">
+                                Testers need deep knowledge of the programming language, framework, and secure coding patterns.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Warning Card 3: Runtime Issues -->
+<div class="warning-card p-4 rounded-r-lg border-l-red-500" style="border-left-color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-red-500/10 flex items-center justify-center shrink-0 border border-red-500/20">
+<i class="fas fa-server text-red-500 text-lg"></i>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<h3 class="text-lg font-bold text-white">Runtime Blind Spots</h3>
+<span class="text-[10px] bg-red-900/50 text-red-300 px-2 py-0.5 rounded font-mono border border-red-800">ENVIRONMENT</span>
+</div>
+<p class="text-gray-300 text-sm">
+                                Cannot detect runtime misconfigurations, server hardening issues, or 3rd-party integration flaws.
+                            </p>
+</div>
+</div>
+</div>
+<!-- Main Alert Box: Solution -->
+<div class="alert-box-main mt-auto p-4 flex items-center gap-5">
+<i class="fas fa-sync-alt text-3xl text-cyan-400 icon-glow-cyan"></i>
+<div>
+<h4 class="text-cyan-400 font-bold text-sm uppercase mb-1">Recommended Strategy</h4>
+<p class="text-white text-md">
+                            Needs combination with <span class="font-bold text-cyan-400">Dynamic Testing</span> (Grey Box / Black Box) for complete coverage.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-4 left-12 right-12 flex justify-between items-center text-xs font-mono text-gray-600 border-t border-gray-800 pt-2">
+<div>
+<span class="text-orange-500">&gt;&gt;</span> LIMITATION_ANALYSIS_COMPLETE
+            </div>
+<div>
+                28 / 31
+            </div>
+</div>
+</div>
+</body>
+</html>
